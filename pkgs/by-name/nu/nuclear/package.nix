@@ -6,14 +6,14 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "nuclear";
-  version = "1.54.2";
+  version = "1.58.0";
   src = fetchurl {
     # Nuclear currently only publishes AppImage releases for x86_64, which is hardcoded in
     # the release asset name. We also hardcode the host arch in the release name, but should
     # upstream provide more arches, we should use stdenv.hostPlatform to determine the arch
     # and choose the source URL accordingly.
     url = "https://github.com/nukeop/nuclear/releases/download/player@${finalAttrs.version}/Nuclear_${finalAttrs.version}_amd64.AppImage";
-    hash = "sha256-WpjywoxB++moGFr9EQZNK9ETFs/nPhIrHnxHx6CCS0s=";
+    hash = "sha256-QwWmv/1FtCM+08FBHBr7nGFAtEmO2o3f0z3cWpNN/Js=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -48,6 +48,7 @@ appimageTools.wrapType2 (finalAttrs: {
     description = "Streaming music player that finds free music for you";
     homepage = "https://nuclearplayer.com";
     license = lib.licenses.agpl3Plus;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     maintainers = [ lib.maintainers.NotAShelf ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "nuclear";
